@@ -1,38 +1,37 @@
 /* =============================================================================
- * shoka theme — design tokens shared with astro-koharu.
- * Source of truth: astro-koharu/src/styles/theme/{shadcn,index}.css
- *
- * Only the *foundations* are imported here (color tokens, font stack, radius,
- * shadows, the page background). The decorative shoka effects (glowing
- * buttons, gradient text, note-block left bars) intentionally live in the
- * blog post content and are not used on a status page.
+ * shoka theme —— Hoshiumi 统一画风
+ * 设计 token 全部对齐 hoshiumi_home / hoshiumi_drive / hoshiumi_stats:
+ *  - 浅色 #f4f6fe / 深色 #1c2145 底色
+ *  - 浅色 #7f9df2 / 深色 #9fb6ff 主色
+ *  - 22px 圆角 + 20px 毛玻璃
+ *  - 极光背景 + 星星 + 噪点（与 home 同款）
  * ============================================================================= */
 
 @layer base {
   :root {
-    /* shadcn-style HSL tokens (light) */
-    --background: 227 100% 98%;
-    --foreground: 226 42% 26%;
+    /* shadcn-style HSL tokens (light)——Hoshiumi 浅色 */
+    --background: 228 67% 98%;        /* #f4f6fe */
+    --foreground: 230 26% 32%;       /* #3d4266 */
 
     --card: 0 0% 100%;
-    --card-foreground: 226 42% 26%;
+    --card-foreground: 230 26% 32%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 226 42% 26%;
+    --popover-foreground: 230 26% 32%;
 
-    --primary: 227 75% 65%;
+    --primary: 220 82% 72%;           /* #7f9df2 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 226 100% 96%;
-    --secondary-foreground: 226 42% 26%;
+    --secondary: 333 73% 82%;         /* #f0a9cc */
+    --secondary-foreground: 230 26% 32%;
 
-    --muted: 226 100% 96%;
-    --muted-foreground: 225 18% 43%;
+    --muted: 226 67% 96%;            /* #eef1fb */
+    --muted-foreground: 230 19% 49%; /* #6c729b */
 
-    --accent: 226 100% 93%;
-    --accent-foreground: 226 42% 26%;
+    --accent: 252 70% 74%;            /* #9d92ec */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 70% 55%;
+    --destructive: 3 53% 45%;
     --destructive-foreground: 0 0% 100%;
 
     --success: 142 60% 42%;
@@ -41,68 +40,91 @@
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
 
-    --border: 226 60% 90%;
-    --input: 226 60% 90%;
-    --ring: 227 75% 65%;
+    --border: 228 23% 82%;            /* #c5c9d8 */
+    --input: 228 23% 82%;
+    --ring: 220 82% 72%;
 
     --radius: 0.75rem;
 
-    /* Page background — light, very subtle wash inspired by the blog's
-     * gradient-bg (f6f8ff → edf2ff) but de-saturated so it doesn't fight
-     * with the status content. */
-    --page-bg: #f6f8ff;
+    /* Hoshiumi 浅色底色 */
+    --page-bg: #f4f6fe;
 
-    /* Override Mantine's body / text tokens so the shoka page-bg shows
-     * through instead of Mantine's default light blue. */
+    /* Mantine 覆写 */
     --mantine-color-body: var(--page-bg);
     --mantine-color-text: hsl(var(--foreground));
 
-    /* Soft card shadow matching the blog's card shadow. */
-    --shadow-card: 0 0.625rem 1.875rem rgba(90, 97, 105, 0.10);
-    --shadow-card-hover: 0 0.875rem 2.25rem rgba(90, 97, 105, 0.16);
+    --shadow-card: 0 14px 32px -24px rgba(90, 98, 164, 0.55);
+    --shadow-card-hover: 0 22px 44px -26px rgba(90, 98, 164, 0.6);
+
+    /* Hoshiumi 通用 token */
+    --ink: #3d4266;
+    --ink-soft: #6c729b;
+    --ink-faint: #a2a6c6;
+    --ink-line: #c5c9d8;
+    --line: 122 129 186;
+    --shadow: 90 98 164;
+    --card-bg-opacity: 0.6;
+    --card-border-opacity: 0.35;
+    --card-blur: 20px;
+    --card-radius: 22px;
+    --star: 104 128 226;
+    --orb-opacity: 0.5;
+    --noise-opacity: 0.045;
   }
 
   .dark {
-    --background: 225 45% 12%;
-    --foreground: 223 100% 96%;
+    --background: 232 41% 19%;        /* #1c2145 */
+    --foreground: 233 60% 95%;       /* #e9ebfd */
 
-    --card: 225 42% 16%;
-    --card-foreground: 223 100% 96%;
+    --card: 232 41% 19%;
+    --card-foreground: 233 60% 95%;
 
-    --popover: 225 42% 16%;
-    --popover-foreground: 223 100% 96%;
+    --popover: 232 41% 19%;
+    --popover-foreground: 233 60% 95%;
 
-    --primary: 226 100% 74%;
-    --primary-foreground: 225 45% 12%;
+    --primary: 224 100% 80%;         /* #9fb6ff */
+    --primary-foreground: 232 41% 19%;
 
-    --secondary: 224 35% 21%;
-    --secondary-foreground: 223 100% 96%;
+    --secondary: 322 81% 79%;        /* #f2b4dc */
+    --secondary-foreground: 232 41% 19%;
 
-    --muted: 224 35% 21%;
-    --muted-foreground: 222 25% 72%;
+    --muted: 232 41% 19%;
+    --muted-foreground: 228 30% 73%; /* #a4aad0 */
 
-    --accent: 223 41% 29%;
-    --accent-foreground: 223 100% 96%;
+    --accent: 250 100% 85%;          /* #bdb0ff */
+    --accent-foreground: 232 41% 19%;
 
-    --destructive: 0 70% 60%;
-    --destructive-foreground: 225 45% 12%;
+    --destructive: 3 80% 83%;
+    --destructive-foreground: 232 41% 19%;
 
     --success: 142 55% 55%;
-    --success-foreground: 225 45% 12%;
+    --success-foreground: 232 41% 19%;
 
     --warning: 38 92% 60%;
-    --warning-foreground: 225 45% 12%;
+    --warning-foreground: 232 41% 19%;
 
-    --border: 223 41% 29%;
-    --input: 223 41% 29%;
-    --ring: 226 100% 74%;
+    --border: 230 19% 49%;           /* #6b7194 */
+    --input: 230 19% 49%;
+    --ring: 224 100% 80%;
 
-    --page-bg: #0e1426;
+    --page-bg: #1c2145;
     --mantine-color-body: var(--page-bg);
     --mantine-color-text: hsl(var(--foreground));
 
-    --shadow-card: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.45);
-    --shadow-card-hover: 0 0.875rem 2.25rem rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 14px 32px -24px rgba(3, 6, 24, 0.7);
+    --shadow-card-hover: 0 22px 44px -26px rgba(3, 6, 24, 0.75);
+
+    --ink: #e9ebfd;
+    --ink-soft: #a4aad0;
+    --ink-faint: #9aa0c4;
+    --ink-line: #6b7194;
+    --line: 150 160 232;
+    --shadow: 3 6 24;
+    --card-bg-opacity: 0.6;
+    --card-border-opacity: 0.35;
+    --star: 186 201 255;
+    --orb-opacity: 0.36;
+    --noise-opacity: 0.06;
   }
 
   html,
@@ -114,10 +136,16 @@
     background: var(--page-bg);
   }
   body {
-    background: var(--page-bg);
+    /* 透明底色让 .bg-scene 极光背景显出来 */
+    background: transparent;
     color: hsl(var(--foreground));
-    font-family: '寒蝉全圆体', 'ChillRound', 'Noto Sans SC', -apple-system, BlinkMacSystemFont,
-      'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    /* 与 hoshiumi 系列其它站点统一字体栈 */
+    font-family:
+      ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+      'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
     letter-spacing: 0.02em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -126,24 +154,20 @@
     display: flex;
     flex-direction: column;
   }
-  /* Next.js wraps <main> in a <div id="__next">. Make that wrapper a flex
-   * column that fills the body so <main> can grow to fill the viewport. */
   #__next {
     flex: 1;
     display: flex;
     flex-direction: column;
-    background: var(--page-bg);
+    background: transparent;
   }
-  /* <main> holds the page content + Footer. Make it a flex column that
-   * fills <#__next> so the footer is pushed to the bottom of the page. */
   main {
     flex: 1;
     display: flex;
     flex-direction: column;
-    background: var(--page-bg);
+    background: transparent;
+    position: relative;
+    z-index: 1;
   }
-  /* The footer is the last direct child of <main>. Auto top margin pushes
-   * it to the bottom of the column when content is short. */
   main > footer {
     margin-top: auto;
   }
@@ -151,4 +175,193 @@
   ::selection {
     background: hsl(var(--primary) / 0.25);
   }
+}
+
+/* =============================================================================
+ * Hoshiumi 极光背景（与 home / drive / stats 同款）
+ *  - 渐变氛围 + 三个主题色光斑 + 种子随机星 + 噪点
+ *  - 由 :root / .dark 的主题色变量驱动
+ * ============================================================================= */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--page-bg);
+}
+.bg-scene__layer {
+  position: absolute;
+  inset: 0;
+}
+.bg-scene__tint {
+  background: linear-gradient(
+    172deg,
+    color-mix(in srgb, hsl(var(--primary)) 9%, transparent) 0%,
+    transparent 36%,
+    transparent 64%,
+    color-mix(in srgb, hsl(var(--secondary)) 8%, transparent) 100%
+  );
+}
+.orb {
+  position: absolute;
+  width: clamp(300px, 46vw, 620px);
+  height: clamp(300px, 46vw, 620px);
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: var(--orb-opacity);
+  will-change: transform;
+}
+.orb--a {
+  top: -18%;
+  left: -8%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, hsl(var(--primary)) 55%, transparent),
+    transparent 74%
+  );
+}
+.orb--b {
+  top: -2%;
+  right: -14%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, hsl(var(--secondary)) 50%, transparent),
+    transparent 74%
+  );
+}
+.orb--c {
+  bottom: -22%;
+  left: 16%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, hsl(var(--accent)) 48%, transparent),
+    transparent 76%
+  );
+}
+@keyframes orb-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(7vw, -4vh, 0) scale(1.08); }
+}
+@keyframes orb-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-6vw, 6vh, 0) scale(0.94); }
+}
+@keyframes orb-drift-c {
+  from { transform: translate3d(0, 0, 0) scale(1.04); }
+  to   { transform: translate3d(4vw, -7vh, 0) scale(0.98); }
+}
+.bg-scene--moving .orb--a { animation: orb-drift-a 64s ease-in-out infinite alternate; }
+.bg-scene--moving .orb--b { animation: orb-drift-b 84s ease-in-out infinite alternate; }
+.bg-scene--moving .orb--c { animation: orb-drift-c 104s ease-in-out infinite alternate; }
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: currentColor;
+  color: rgb(var(--star));
+  animation: star-twinkle 6s ease-in-out infinite;
+}
+.star--sm { width: 1.5px; height: 1.5px; opacity: 0.5; }
+.star--lg {
+  width: 2.5px;
+  height: 2.5px;
+  opacity: 0.85;
+  box-shadow: 0 0 6px 0 rgb(var(--star) / 0.8);
+}
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+.bg-scene__noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+  background-size: 160px 160px;
+}
+
+/* =============================================================================
+ * 左上角「返回 Hoshiumi 主页」按钮
+ *  - 40px 玻璃圆 + 蓝色 hover + lucide arrow-left 图标
+ *  - z-index 50 > 顶部 fixed 顶栏(20)
+ * ============================================================================= */
+.back-link {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--line) / var(--card-border-opacity, 0.4));
+  background: color-mix(in srgb, var(--page-bg) 80%, transparent);
+  color: hsl(var(--muted-foreground));
+  backdrop-filter: blur(var(--card-blur, 18px));
+  -webkit-backdrop-filter: blur(var(--card-blur, 18px));
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.back-link:hover {
+  transform: translateY(-2px);
+  color: hsl(var(--primary));
+  border-color: rgb(var(--line) / 0.7);
+}
+.back-link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* =============================================================================
+ * 右上角主题切换（与 .back-link 镜像）
+ *  - 三态：浅色 / 深色 / 跟随系统（Mantine 的 auto 等价于 system）
+ *  - 由 :root[data-mantine-color-scheme] 驱动显示哪一个 icon
+ *  - 视觉与 home / drive / stats 同款：40px 玻璃圆 + 蓝色 hover
+ * ============================================================================= */
+.theme-toggle {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--line) / var(--card-border-opacity, 0.4));
+  background: color-mix(in srgb, var(--page-bg) 80%, transparent);
+  color: hsl(var(--muted-foreground));
+  backdrop-filter: blur(var(--card-blur, 18px));
+  -webkit-backdrop-filter: blur(var(--card-blur, 18px));
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  color: hsl(var(--primary));
+  border-color: rgb(var(--line) / 0.7);
+}
+.theme-toggle__icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+}
+.theme-toggle__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:root[data-mantine-color-scheme='light'] .theme-toggle__icon--light,
+:root[data-mantine-color-scheme='dark'] .theme-toggle__icon--dark,
+:root[data-mantine-color-scheme='auto'] .theme-toggle__icon--auto {
+  display: block;
 }

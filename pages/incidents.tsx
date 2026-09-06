@@ -86,11 +86,7 @@ export default function IncidentsPage({ monitors }: { monitors: MonitorTarget[] 
       </Head>
 
       <main>
-        <Header
-          style={{
-            marginBottom: '40px',
-          }}
-        />
+        <Header />
         <Center>
           <Container size="md" style={{ width: '100%' }}>
             <Group justify="end" mb="md">

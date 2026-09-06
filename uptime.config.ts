@@ -8,12 +8,9 @@ import { MaintenanceConfig, PageConfig, WorkerConfig } from './types/config'
 const pageConfig: PageConfig = {
   // Title for your status page
   title: 'hoshiumi',
-  // Links shown at the header of your status page, could set `highlight` to `true`
-  links: [
-    { link: 'https://github.com/qzh200', label: 'GitHub' },
-    { link: 'https://blog.hoshiumi.xyz/', label: 'Blog' },
-    { link: 'mailto:hi@hoshiumi.xyz', label: 'Email Me', highlight: true },
-  ],
+  // 顶部导航链接：之前有 GitHub / Blog / Email Me，按用户要求"全删"，
+  // 留空数组即可；左上角"返回 Hoshiumi 主页"由 _app.tsx 注入。
+  links: [],
 }
 
 const workerConfig: WorkerConfig = {
@@ -69,6 +66,26 @@ const workerConfig: WorkerConfig = {
     expectedCodes: [200],
     timeout: 10000,
   },
+  {
+    id: 'home',
+    name: 'Home',
+    method: 'GET',
+    target: 'https://hoshiumi.xyz/',
+    tooltip: '个人主页',
+    statusPageLink: 'https://hoshiumi.xyz/',
+    expectedCodes: [200],
+    timeout: 10000,
+  },
+  {
+    id: 'stats',
+    name: 'Stats',
+    method: 'GET',
+    target: 'https://stats.hoshiumi.xyz/',
+    tooltip: '星海观测台 · 全站实时流量分析',
+    statusPageLink: 'https://stats.hoshiumi.xyz/',
+    expectedCodes: [200],
+    timeout: 10000,
+  }
 ],
   // [Optional] Notification settings
   notification: {

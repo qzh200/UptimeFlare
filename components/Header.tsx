@@ -1,54 +1,18 @@
-import { Container, Group, Image, Text } from '@mantine/core'
+import { Container } from '@mantine/core'
 import classes from '@/styles/Header.module.css'
-import { pageConfig } from '@/uptime.config'
-import { PageConfigLink } from '@/types/config'
-import { useTranslation } from 'react-i18next'
 
-export default function Header({ style }: { style?: React.CSSProperties }) {
-  const { t } = useTranslation('common')
-  const linkToElement = (link: PageConfigLink, i: number) => {
-    return (
-      <a
-        key={i}
-        href={link.link}
-        target={link.link.startsWith('/') ? undefined : '_blank'}
-        className={classes.link}
-        data-active={link.highlight}
-      >
-        {link.label}
-      </a>
-    )
-  }
-
-  const links = [{ label: t('Incidents'), link: '/incidents' }, ...(pageConfig.links || [])]
-
+/**
+ * Header —— 已精简到只剩一个占位 container。
+ *
+ * 原本这里有：hoshiumi 品牌 logo / 文字、"历史故障" 链接、GitHub / Blog / Email Me 链接。
+ * 按用户要求"页面其他无用和无关信息全删"，全部移除。
+ * 左上角「← 返回 Hoshiumi 主页」由 _app.tsx 的 HoshiumiBackLink 提供。
+ * 右上角主题切换由 Mantine ColorSchemeScript 原生组件继续工作。
+ */
+export default function Header() {
   return (
-    <header className={classes.header} style={style}>
-      <Container size="md" className={classes.inner}>
-        <a href={location.pathname == '/' ? 'https://blog.hoshiumi.xyz/' : '/'} className={classes.brand}>
-          {pageConfig.logo ? (
-            <Image
-              src={pageConfig.logo}
-              h={36}
-              w={{ base: 120, sm: 160 }}
-              fit="contain"
-              alt="logo"
-            />
-          ) : (
-            <Text className={classes.brandText}>
-              {pageConfig.title || 'UptimeFlare'}
-            </Text>
-          )}
-        </a>
-
-        <Group gap={4} visibleFrom="sm">
-          {links?.map(linkToElement)}
-        </Group>
-
-        <Group gap={4} hiddenFrom="sm">
-          {links?.filter((link) => link.highlight || link.link.startsWith('/')).map(linkToElement)}
-        </Group>
-      </Container>
+    <header className={classes.header} style={{ display: 'none' }}>
+      <Container size="md" className={classes.inner} />
     </header>
   )
 }

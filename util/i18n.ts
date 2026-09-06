@@ -21,7 +21,7 @@ i18n
       de: { common: deDE },
       'de-DE': { common: deDE },
     },
-    fallbackLng: 'en',
+    fallbackLng: 'zh-CN',
     interpolation: {
       escapeValue: false,
     },

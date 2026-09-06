@@ -17,6 +17,13 @@ export default function Document() {
          */}
         <meta name="theme-color" content="#617ee8" />
         <meta name="color-scheme" content="light dark" />
+
+        {/* Umami analytics：异步加载、不阻塞首屏 */}
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="e88928b4-1a8c-403a-ad3f-96a264e8165a"
+        />
       </Head>
       <body>
         <Main />
