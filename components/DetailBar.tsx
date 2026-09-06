@@ -144,6 +144,9 @@ export default function DetailBar({
         onClose={() => setModalOpened(false)}
         title={modalTitle}
         size={'40em'}
+        centered
+        radius="lg"
+        overlayProps={{ blur: 2, backgroundOpacity: 0.35 }}
       >
         {modelContent}
       </Modal>

@@ -286,16 +286,76 @@
   backdrop-filter: blur(8px);
 }
 
-/* Mantine Modal */
-.mantine-Modal-content {
-  background: var(--card-fill-solid) !important;
-  border: 1px solid rgb(var(--line) / 0.3) !important;
-  border-radius: var(--card-radius) !important;
-  backdrop-filter: blur(calc(var(--card-blur) + 6px)) saturate(1.1) !important;
-  -webkit-backdrop-filter: blur(calc(var(--card-blur) + 6px)) saturate(1.1) !important;
-  color: hsl(var(--foreground)) !important;
+/* Mantine Modal —— 居中 + 玻璃质感 + 主题色统一 */
+.mantine-Modal-inner {
+  padding: 16px !important;
 }
-.mantine-Modal-header { background: transparent !important; border-bottom: 1px solid rgb(var(--line) / 0.18) !important; }
+.mantine-Modal-content {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  background:
+    radial-gradient(
+      140% 80% at 8% -10%,
+      color-mix(in srgb, hsl(var(--primary)) 32%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      120% 80% at 100% 110%,
+      color-mix(in srgb, hsl(var(--secondary)) 24%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      100% 60% at 50% 0%,
+      color-mix(in srgb, hsl(var(--accent)) 18%, transparent),
+      transparent 70%
+    ),
+    color-mix(in srgb, var(--mantine-color-body) 88%, hsl(var(--foreground) / 0.05)) !important;
+  border: 1px solid rgb(var(--line) / 0.35) !important;
+  border-radius: var(--card-radius) !important;
+  backdrop-filter: blur(calc(var(--card-blur) + 8px)) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(calc(var(--card-blur) + 8px)) saturate(1.15) !important;
+  box-shadow: 0 24px 64px -24px rgba(15, 18, 40, 0.45) !important;
+  color: hsl(var(--foreground)) !important;
+  overflow: hidden;
+}
+.mantine-Modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgb(var(--line) / 0.18) !important;
+  padding: 18px 22px !important;
+}
+.mantine-Modal-title {
+  color: hsl(var(--foreground)) !important;
+  font-weight: 600 !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.01em;
+}
+.mantine-Modal-body { color: hsl(var(--foreground)); padding: 18px 22px !important; }
+.mantine-Modal-body > div { line-height: 1.7; }
+.mantine-Modal-overlay {
+  background: rgb(15 18 40 / 0.35) !important;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Modal 自带的 CloseButton：玻璃小圆按钮 */
+.mantine-Modal-content .mantine-CloseButton-root {
+  background: color-mix(in srgb, var(--mantine-color-body) 75%, transparent) !important;
+  border: 1px solid rgb(var(--line) / 0.3) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 999px !important;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.mantine-Modal-content .mantine-CloseButton-root:hover {
+  color: hsl(var(--primary)) !important;
+  border-color: rgb(var(--line) / 0.7) !important;
+  background: color-mix(in srgb, var(--mantine-color-body) 90%, hsl(var(--primary) / 0.08)) !important;
+  transform: rotate(90deg);
+}
 
 /* 状态总览的中央图标（h1 级别大字标题用） */
 .hoshiumi-hero {
