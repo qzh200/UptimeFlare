@@ -1,90 +1,116 @@
-<div align="right">
-  <a title="English" href="README.md"><img src="https://img.shields.io/badge/-English-A31F34?style=for-the-badge" alt="English" /></a>
-  <a title="简体中文" href="README_zh-CN.md"><img src="https://img.shields.io/badge/-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-545759?style=for-the-badge" alt="简体中文"></a>
-</div>
+# UptimeFlare
 
-# ✔[UptimeFlare](https://github.com/lyc8503/UptimeFlare)
+一个完全跑在 **Cloudflare Workers** 上的 uptime 监控 + 状态页方案：无服务器、自带好看的前端、
+零运维成本。
 
-A more advanced, serverless, and free uptime monitoring & status page solution, powered by Cloudflare Workers, complete with a user-friendly interface.
+> GitHub：<https://github.com/lyc8503/UptimeFlare>
 
-📢 **[[SECURITY ADVISORY](https://github.com/lyc8503/UptimeFlare/security/advisories/GHSA-36q9-v7p3-vj6v) 2026/03/04]** A vulnerability (CVE-2026-29779) that could expose monitor configuration and credentials in `uptime.config.ts` to clients was fixed. Versions between 2025-09-21 (from commit `41257c6`) and 2026-03-04 are affected. **Affected users are strongly advised to upgrade to the latest version.**
+## 这是什么
 
-🎉 **[UPDATE 2026/01/03]** I have just migrated UptimeFlare from KV to D1 Database. I also updated the Terraform Cloudflare provider to v5 and improved the deployment process. The data structure has been optimized to resolve long-standing performance issues.
+UptimeFlare 让你用一个 `uptime.config.ts` 文件描述"我要监控哪些目标、各自怎么算挂、
+挂了通知谁"，Cloudflare Workers 替你按 1 分钟的频率去全球 310+ 个城市打这些目标，
+把结果记到 D1，再渲染出一个公开 / 半公开的状态页。
 
-New users can deploy directly, while existing users can have a simple auto migration process (upgrade docs below)! Feel free to open an issue if you run into any trouble deploying.
+整套东西**不需要任何本地工具**——不装 Node、不买服务器、不养数据库；只要在 Cloudflare
+Dashboard 上点几下就能上线。
 
-## ⭐Features
+## ⚠️ 重要：安全公告 2026/03/04
 
-- Open-source, easy to deploy (in under 10 minutes, no local tools required), and free
-- Monitoring capabilities
-  - Up to 50 checks at 1-minute intervals
-  - Geo-specific checks from over [310 cities](https://www.cloudflare.com/network/) worldwide
-  - Support for HTTP/HTTPS/TCP port monitoring
-  - Up to 90-day uptime history and uptime percentage tracking
-  - Customizable request methods, headers, and body for HTTP(s)
-  - Custom status code & keyword checks for HTTP(s)
-  - Downtime notification supporting [100+ notification channels](https://github.com/caronc/apprise/wiki)
-  - Customizable Webhook
-  - Multi-language support (English/Chinese)
-- Status page
-  - Interactive ping (response time) chart for all types of monitors
-  - Scheduled maintenances alerts & Incident history page
-  - Responsive UI that adapts to your system theme
-  - Customizable status page
-  - Use your own domain with CNAME
-  - Optional password authentication (private status page)
-  - JSON API for fetching realtime status data
+修复了一处可能将 `uptime.config.ts` 里的监控配置与凭据泄露给客户端的漏洞
+（[CVE-2026-29779](https://github.com/lyc8503/UptimeFlare/security/advisories/GHSA-36q9-v7p3-vj6v)）。
 
-## 👀Demo
+**影响范围**：2025-09-21（commit `41257c6` 起）至 2026-03-04 之间的版本。
 
-My status page (Online demo): https://uptimeflare.pages.dev/
+**强烈建议**：受影响用户立即升级到最新版本，并 review 自己的 `uptime.config.ts` 里是否
+存过任何敏感凭据。
 
-Some screenshots:
+## 近期更新
 
-![Desktop, Light theme](docs/desktop.png)
+**2026/01/03**：
 
-## ⚡Quickstart / 📄Documentation
+- 存储后端从 **KV 迁移到 D1**，顺手解决了长期以来的性能问题
+- Terraform 的 Cloudflare provider 升级到 v5
+- 改进了部署流程
+- 新用户直接部署即可；老用户走自动迁移脚本即可
 
-Please refer to [Wiki](https://github.com/lyc8503/UptimeFlare/wiki)
+## 功能特性
 
-## 🚀Upgrade existing deployments
+### 监控能力
 
-Get the latest features right away with [simple upgrade process](https://github.com/lyc8503/UptimeFlare/wiki/Synchronize-updates-from-upstream)
+- 最多 50 个监控项，1 分钟精度
+- 全球 [310+ 城市](https://www.cloudflare.com/network/) 节点
+- 支持 **HTTP / HTTPS / TCP** 端口监控
+- 最多 **90 天** uptime 历史 + 可用率统计
+- HTTP(s) 请求方法、头、体均可自定义
+- HTTP(s) 状态码 + 关键字检查可自定义
+- 宕机通知支持 [100+ 渠道](https://github.com/caronc/apprise/wiki)（Telegram / Discord /
+  Slack / 邮件 / Webhook …）
+- 自定义 Webhook
+- 多语言支持（中文 / 英文）
 
-## ⚙️Docs for developer
+### 状态页
 
-To contribute new features or customize your deployment furthermore, see [here](https://github.com/lyc8503/UptimeFlare/wiki/How-to-develop).
+- 所有类型监控均提供可交互的 **ping（响应时间）图表**
+- 计划维护公告 + **故障历史**页
+- 响应式 UI，跟随系统亮 / 暗主题
+- 状态页高度可定制
+- 支持自有域名（CNAME）
+- 可选密码保护（私有状态页）
+- 用于获取实时状态的 **JSON API**
 
-## New features (TODOs)
+## 在线演示
 
-- [x] Specify region for monitors
-- [x] TCP `opened` promise
-- [x] Use apprise to support various notification channels
-- [x] ~~Telegram example~~
-- [x] ~~[Bark](https://bark.day.app) example~~
-- [x] ~~Email notification via Cloudflare Email Workers~~
-- [x] Improve docs by providing simple examples
-- [x] Notification grace period
-- [ ] SSL certificate checks
-- [x] ~~Self-host Dockerfile~~
-- [x] Incident history
-- [x] Improve `checkLocationWorkerRoute` and fix possible `proxy failed`
-- [x] Groups
-- [x] Remove old incidents
-- [x] ~~Known issue~~: `fetch` doesn't support non-standard port (resolved after CF update)
-- [x] Compatibility date update
-- [x] Scheduled Maintenance
-- [x] Add docs for dev
-- [x] Migration to Terraform Cloudflare provider version 5.x
-- [x] Cloudflare D1 database
-- [x] Scheduled maintenances (via IIFE)
-- [x] Simpler config example
-- [x] Upcoming maintenances
-- [x] Universal Webhook upgrade
-- [x] i18n...? (maybe)
-- [ ] ICMP via proxy?
-- [x] Add default UA
-- [x] Customizable footer
-- [x] New header logo
-- [x] Improve CPU time usage
-- [x] Local deployment (docs WIP)
+上游作者的状态页：<https://uptimeflare.pages.dev/>
+
+![桌面端 - 浅色主题](docs/desktop.png)
+
+## 快速入门
+
+所有文档在 [Wiki](https://github.com/lyc8503/UptimeFlare/wiki)，**全程不需要本地工具**，
+按步骤在浏览器里点完即可上线。
+
+## 升级已有部署
+
+参考 [同步上游更新流程](https://github.com/lyc8503/UptimeFlare/wiki/Synchronize-updates-from-upstream)。
+
+迁移到 D1 的脚本也是这一步里的一部分。
+
+## 开发者
+
+想贡献新功能、或者基于自己的部署再做定制，先看
+[开发者文档](https://github.com/lyc8503/UptimeFlare/wiki/How-to-develop)。
+
+## 新功能（TODO 进展）
+
+### 已完成
+
+- [x] 为监控项指定地区
+- [x] TCP `opened` 状态判断
+- [x] 通过 apprise 支持多种通知渠道
+- [x] 用更易懂的示例补全文档
+- [x] 通知宽限期
+- [x] 故障历史
+- [x] 改进 `checkLocationWorkerRoute` 并修复偶发的 `proxy failed`
+- [x] 分组
+- [x] 自动清理过期故障记录
+- [x] 兼容性日期更新
+- [x] 计划维护（含 IIFE、即将到来的维护）
+- [x] 迁移到 Terraform Cloudflare provider v5
+- [x] **Cloudflare D1 数据库**（替代 KV）
+- [x] 更简化的配置示例
+- [x] 通用 Webhook 升级
+- [x] 默认 UA
+- [x] 可自定义页脚
+- [x] 新的头部 logo
+- [x] 改进 CPU 时间占用
+- [x] 本地部署（文档 WIP）
+- [x] 增加开发者文档
+
+### 还没做
+
+- [ ] SSL 证书检查
+- [ ] 通过代理实现 ICMP？
+
+## 许可
+
+遵循上游仓库 [LICENSE](https://github.com/lyc8503/UptimeFlare)。
