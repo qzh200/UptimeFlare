@@ -111,8 +111,7 @@ export default function IncidentsPage({ monitors }: { monitors: MonitorTarget[] 
             </Box>
             <Group justify="space-between" mt="lg">
               <Button
-                className="shoka-button"
-                variant="filled"
+                variant="default"
                 onClick={() => (window.location.hash = prev)}
               >
                 {t('Backwards')}
@@ -128,8 +127,7 @@ export default function IncidentsPage({ monitors }: { monitors: MonitorTarget[] 
                 {selectedMonth}
               </Box>
               <Button
-                className="shoka-button"
-                variant="filled"
+                variant="default"
                 onClick={() => (window.location.hash = next)}
               >
                 {t('Forward')}

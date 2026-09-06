@@ -104,11 +104,12 @@ export default function DetailBar({
         <div
           style={{
             height: '20px',
-            width: '7px',
-            background: getColor(dayPercent, false),
-            borderRadius: '3px',
+            flex: 1,
+            minWidth: '2px',
             marginLeft: '1px',
             marginRight: '1px',
+            background: getColor(dayPercent, false),
+            borderRadius: '3px',
             transition: 'transform 200ms ease',
           }}
           onMouseEnter={(e) => (e.currentTarget.style.transform = 'scaleY(1.2)')}
@@ -152,11 +153,12 @@ export default function DetailBar({
           flexWrap: 'nowrap',
           marginTop: '10px',
           marginBottom: '5px',
+          width: '100%',
         }}
         visibleFrom="540"
         ref={barRef}
       >
-        {uptimePercentBars.slice(Math.floor(Math.max(9 * 90 - barRect.width, 0) / 9), 90)}
+        {uptimePercentBars}
       </Box>
     </>
   )

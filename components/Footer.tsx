@@ -40,5 +40,5 @@ export default function Footer() {
   if (pageConfig.customFooter) {
     return <footer dangerouslySetInnerHTML={{ __html: pageConfig.customFooter }} />
   }
-  return <footer>{defaultContent}</footer>
+  return <footer className="hoshiumi-rise" data-delay="4">{defaultContent}</footer>
 }

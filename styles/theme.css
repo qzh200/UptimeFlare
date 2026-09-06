@@ -1,14 +1,24 @@
 /* =============================================================================
- * shoka theme —— Hoshiumi 统一画风
- * 设计 token 全部对齐 hoshiumi_home / hoshiumi_drive / hoshiumi_stats:
+ * shoka theme —— Hoshiumi 统一画风（精简版）
+ *
+ * 设计 token 与 home / drive / stats 完全一致：
  *  - 浅色 #f4f6fe / 深色 #1c2145 底色
  *  - 浅色 #7f9df2 / 深色 #9fb6ff 主色
- *  - 22px 圆角 + 20px 毛玻璃
- *  - 极光背景 + 星星 + 噪点（与 home 同款）
+ *  - 22px 圆角 + 20px 毛玻璃 + 半透明卡片
+ *  - 极光背景 + 星星 + 噪点
+ *
+ * 本文件只管三件事：
+ *  1) 主题 token（颜色、圆角、模糊、卡片底色）
+ *  2) 极光背景（bg-scene / orb / star / noise）
+ *  3) 顶角按钮（back-link / theme-toggle）+ 全局 Mantine 覆盖
+ *
+ * 组件内部用 Mantine 的 <Card> / <Alert> / <Button> / <Text>，靠下面的
+ * Mantine override 统一成 Hoshiumi 玻璃感。
  * ============================================================================= */
 
 @layer base {
-  :root {
+  :root,
+  :root[data-mantine-color-scheme='light'] {
     /* shadcn-style HSL tokens (light)——Hoshiumi 浅色 */
     --background: 228 67% 98%;        /* #f4f6fe */
     --foreground: 230 26% 32%;       /* #3d4266 */
@@ -40,7 +50,7 @@
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
 
-    --border: 228 23% 82%;            /* #c5c9d8 */
+    --border: 228 23% 82%;
     --input: 228 23% 82%;
     --ring: 220 82% 72%;
 
@@ -63,8 +73,8 @@
     --ink-line: #c5c9d8;
     --line: 122 129 186;
     --shadow: 90 98 164;
-    --card-bg-opacity: 0.6;
-    --card-border-opacity: 0.35;
+    --card-bg-opacity: 0.55;
+    --card-border-opacity: 0.4;
     --card-blur: 20px;
     --card-radius: 22px;
     --star: 104 128 226;
@@ -72,7 +82,8 @@
     --noise-opacity: 0.045;
   }
 
-  .dark {
+  .dark,
+  :root[data-mantine-color-scheme='dark'] {
     --background: 232 41% 19%;        /* #1c2145 */
     --foreground: 233 60% 95%;       /* #e9ebfd */
 
@@ -103,7 +114,7 @@
     --warning: 38 92% 60%;
     --warning-foreground: 232 41% 19%;
 
-    --border: 230 19% 49%;           /* #6b7194 */
+    --border: 230 19% 49%;
     --input: 230 19% 49%;
     --ring: 224 100% 80%;
 
@@ -120,8 +131,8 @@
     --ink-line: #6b7194;
     --line: 150 160 232;
     --shadow: 3 6 24;
-    --card-bg-opacity: 0.6;
-    --card-border-opacity: 0.35;
+    --card-bg-opacity: 0.5;
+    --card-border-opacity: 0.4;
     --star: 186 201 255;
     --orb-opacity: 0.36;
     --noise-opacity: 0.06;
@@ -136,10 +147,8 @@
     background: var(--page-bg);
   }
   body {
-    /* 透明底色让 .bg-scene 极光背景显出来 */
     background: transparent;
     color: hsl(var(--foreground));
-    /* 与 hoshiumi 系列其它站点统一字体栈 */
     font-family:
       ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
       'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
@@ -178,9 +187,273 @@
 }
 
 /* =============================================================================
- * Hoshiumi 极光背景（与 home / drive / stats 同款）
- *  - 渐变氛围 + 三个主题色光斑 + 种子随机星 + 噪点
- *  - 由 :root / .dark 的主题色变量驱动
+ * Mantine 组件覆写 —— 让 <Card> / <Alert> / <Button> / <Container> 变 Hoshiumi 玻璃
+ * ============================================================================= */
+
+/* Mantine Card：玻璃质感 + 22px 圆角 + 渐变光晕 */
+.mantine-Card-root {
+  background: var(--card-fill) !important;
+  border: 1px solid rgb(var(--line) / var(--card-border-opacity)) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: var(--shadow-card) !important;
+  backdrop-filter: blur(var(--card-blur)) saturate(1.05) !important;
+  -webkit-backdrop-filter: blur(var(--card-blur)) saturate(1.05) !important;
+  color: hsl(var(--foreground)) !important;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mantine-Card-root::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    120% 60% at 12% -10%,
+    color-mix(in srgb, hsl(var(--primary)) 14%, transparent),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+/* Mantine Alert：玻璃质感 */
+.mantine-Alert-root {
+  background: var(--card-fill) !important;
+  border: 1px solid rgb(var(--line) / 0.35) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(calc(var(--card-blur) + 4px)) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(calc(var(--card-blur) + 4px)) saturate(1.1) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.mantine-Alert-message { color: hsl(var(--foreground)); }
+.mantine-Alert-title { color: hsl(var(--foreground)) !important; font-weight: 600; }
+.mantine-Alert-icon { color: hsl(var(--primary)); }
+
+/* Mantine Button：玻璃质感 + 蓝色 hover */
+.mantine-Button-root:not(.mantine-Button-variant--filled):not(.mantine-Button-variant--light) {
+  background: var(--card-fill);
+  border: 1px solid rgb(var(--line) / var(--card-border-opacity));
+  color: hsl(var(--foreground));
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.mantine-Button-root:not(.mantine-Button-variant--filled):not(.mantine-Button-variant--light):hover {
+  transform: translateY(-1px);
+  border-color: rgb(var(--line) / 0.7);
+  background: var(--card-fill-hover);
+  color: hsl(var(--primary));
+}
+
+/* Mantine Input：玻璃质感 */
+.mantine-Input-input,
+.mantine-InputWrapper-input {
+  background: var(--card-fill) !important;
+  border: 1px solid rgb(var(--line) / 0.4) !important;
+  color: hsl(var(--foreground)) !important;
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border-radius: 12px !important;
+}
+.mantine-Input-input:focus,
+.mantine-InputWrapper-input:focus {
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.25) !important;
+}
+
+/* Mantine Accordion：玻璃质感的分组 */
+.mantine-Accordion-item { background: transparent !important; border-color: rgb(var(--line) / 0.18) !important; }
+.mantine-Accordion-control {
+  background: transparent !important;
+  color: hsl(var(--foreground)) !important;
+  border-radius: 12px !important;
+  font-weight: 600;
+}
+.mantine-Accordion-control:hover { background: var(--card-fill-hover) !important; }
+.mantine-Accordion-content { color: hsl(var(--foreground)); }
+.mantine-Accordion-chevron { color: hsl(var(--muted-foreground)); }
+
+/* Mantine Tooltip */
+.mantine-Tooltip-tooltip {
+  background: rgb(15 18 40 / 0.92) !important;
+  color: #e9ebfd !important;
+  border-radius: 10px !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Mantine Modal */
+.mantine-Modal-content {
+  background: var(--card-fill-solid) !important;
+  border: 1px solid rgb(var(--line) / 0.3) !important;
+  border-radius: var(--card-radius) !important;
+  backdrop-filter: blur(calc(var(--card-blur) + 6px)) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(calc(var(--card-blur) + 6px)) saturate(1.1) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.mantine-Modal-header { background: transparent !important; border-bottom: 1px solid rgb(var(--line) / 0.18) !important; }
+
+/* 状态总览的中央图标（h1 级别大字标题用） */
+.hoshiumi-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: clamp(20px, 5vh, 40px) 16px clamp(8px, 2vh, 16px);
+  animation: hoshiumi-rise 0.5s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+.hoshiumi-hero__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(56px, 8vw, 72px);
+  height: clamp(56px, 8vw, 72px);
+  border-radius: 9999px;
+  margin-bottom: 4px;
+}
+.hoshiumi-hero__icon[data-tone='up'] {
+  color: hsl(var(--success));
+  background: hsl(var(--success) / 0.14);
+  box-shadow: 0 0 0 6px hsl(var(--success) / 0.08);
+}
+.hoshiumi-hero__icon[data-tone='down'] {
+  color: hsl(var(--destructive));
+  background: hsl(var(--destructive) / 0.14);
+  box-shadow: 0 0 0 6px hsl(var(--destructive) / 0.08);
+}
+.hoshiumi-hero__icon[data-tone='warn'] {
+  color: hsl(var(--warning));
+  background: hsl(var(--warning) / 0.16);
+  box-shadow: 0 0 0 6px hsl(var(--warning) / 0.08);
+}
+.hoshiumi-hero__icon[data-tone='muted'] {
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted) / 0.5);
+  box-shadow: 0 0 0 6px hsl(var(--muted) / 0.4);
+}
+.hoshiumi-hero__icon svg { width: 60%; height: 60%; }
+
+.hoshiumi-hero__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  color: hsl(var(--foreground));
+}
+.hoshiumi-hero__subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: hsl(var(--muted-foreground));
+  letter-spacing: 0.04em;
+}
+
+/* 状态胶囊（MonitorList 分组右侧的 up/down/warn 标识） */
+.hoshiumi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.hoshiumi-pill[data-tone='up'] {
+  color: hsl(var(--success));
+  background: hsl(var(--success) / 0.12);
+  border-color: hsl(var(--success) / 0.28);
+}
+.hoshiumi-pill[data-tone='warn'] {
+  color: hsl(var(--warning));
+  background: hsl(var(--warning) / 0.14);
+  border-color: hsl(var(--warning) / 0.32);
+}
+.hoshiumi-pill[data-tone='down'] {
+  color: hsl(var(--destructive));
+  background: hsl(var(--destructive) / 0.12);
+  border-color: hsl(var(--destructive) / 0.3);
+}
+.hoshiumi-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 30%, transparent);
+}
+
+/* 监控行的「状态图标 + name(+tooltip) + uptime」一行 */
+.hoshiumi-monitor-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.hoshiumi-monitor-head__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  letter-spacing: 0.01em;
+  min-width: 0;
+  line-height: 1.3;
+}
+.hoshiumi-monitor-head__name a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.hoshiumi-monitor-head__name a:hover { color: hsl(var(--primary)); }
+.hoshiumi-monitor-head__meta {
+  font-size: 0.8rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: 2px;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+.hoshiumi-monitor-head__uptime {
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+/* 页面包裹宽度（与 home / drive 同款 960 / 980 上限） */
+.hoshiumi-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vh, 110px) 24px clamp(24px, 5vh, 40px);
+}
+
+/* 入场动画 */
+@keyframes hoshiumi-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hoshiumi-rise { animation: hoshiumi-rise 0.5s cubic-bezier(0.2, 0.65, 0.25, 1) both; }
+.hoshiumi-rise[data-delay='1'] { animation-delay: 0.06s; }
+.hoshiumi-rise[data-delay='2'] { animation-delay: 0.14s; }
+.hoshiumi-rise[data-delay='3'] { animation-delay: 0.22s; }
+.hoshiumi-rise[data-delay='4'] { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hoshiumi-rise { animation-duration: 0.01ms !important; }
+}
+
+/* =============================================================================
+ * 极光背景
  * ============================================================================= */
 .bg-scene {
   position: fixed;
@@ -190,10 +463,7 @@
   overflow: hidden;
   background-color: var(--page-bg);
 }
-.bg-scene__layer {
-  position: absolute;
-  inset: 0;
-}
+.bg-scene__layer { position: absolute; inset: 0; }
 .bg-scene__tint {
   background: linear-gradient(
     172deg,
@@ -213,44 +483,20 @@
   will-change: transform;
 }
 .orb--a {
-  top: -18%;
-  left: -8%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, hsl(var(--primary)) 55%, transparent),
-    transparent 74%
-  );
+  top: -18%; left: -8%;
+  background: radial-gradient(closest-side, color-mix(in srgb, hsl(var(--primary)) 55%, transparent), transparent 74%);
 }
 .orb--b {
-  top: -2%;
-  right: -14%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, hsl(var(--secondary)) 50%, transparent),
-    transparent 74%
-  );
+  top: -2%; right: -14%;
+  background: radial-gradient(closest-side, color-mix(in srgb, hsl(var(--secondary)) 50%, transparent), transparent 74%);
 }
 .orb--c {
-  bottom: -22%;
-  left: 16%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, hsl(var(--accent)) 48%, transparent),
-    transparent 76%
-  );
+  bottom: -22%; left: 16%;
+  background: radial-gradient(closest-side, color-mix(in srgb, hsl(var(--accent)) 48%, transparent), transparent 76%);
 }
-@keyframes orb-drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(7vw, -4vh, 0) scale(1.08); }
-}
-@keyframes orb-drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(-6vw, 6vh, 0) scale(0.94); }
-}
-@keyframes orb-drift-c {
-  from { transform: translate3d(0, 0, 0) scale(1.04); }
-  to   { transform: translate3d(4vw, -7vh, 0) scale(0.98); }
-}
+@keyframes orb-drift-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(7vw, -4vh, 0) scale(1.08); } }
+@keyframes orb-drift-b { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-6vw, 6vh, 0) scale(0.94); } }
+@keyframes orb-drift-c { from { transform: translate3d(0,0,0) scale(1.04); } to { transform: translate3d(4vw, -7vh, 0) scale(0.98); } }
 .bg-scene--moving .orb--a { animation: orb-drift-a 64s ease-in-out infinite alternate; }
 .bg-scene--moving .orb--b { animation: orb-drift-b 84s ease-in-out infinite alternate; }
 .bg-scene--moving .orb--c { animation: orb-drift-c 104s ease-in-out infinite alternate; }
@@ -263,9 +509,7 @@
 }
 .star--sm { width: 1.5px; height: 1.5px; opacity: 0.5; }
 .star--lg {
-  width: 2.5px;
-  height: 2.5px;
-  opacity: 0.85;
+  width: 2.5px; height: 2.5px; opacity: 0.85;
   box-shadow: 0 0 6px 0 rgb(var(--star) / 0.8);
 }
 @keyframes star-twinkle {
@@ -279,9 +523,7 @@
 }
 
 /* =============================================================================
- * 左上角「返回 Hoshiumi 主页」按钮
- *  - 40px 玻璃圆 + 蓝色 hover + lucide arrow-left 图标
- *  - z-index 50 > 顶部 fixed 顶栏(20)
+ * 左上角「返回 Hoshiumi 主页」
  * ============================================================================= */
 .back-link {
   position: fixed;
@@ -294,7 +536,7 @@
   width: 40px;
   height: 40px;
   border-radius: 999px;
-  border: 1px solid rgb(var(--line) / var(--card-border-opacity, 0.4));
+  border: 1px solid rgb(var(--line) / var(--card-border-opacity));
   background: color-mix(in srgb, var(--page-bg) 80%, transparent);
   color: hsl(var(--muted-foreground));
   backdrop-filter: blur(var(--card-blur, 18px));
@@ -310,17 +552,10 @@
   color: hsl(var(--primary));
   border-color: rgb(var(--line) / 0.7);
 }
-.back-link svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-}
+.back-link svg { display: block; width: 18px; height: 18px; }
 
 /* =============================================================================
- * 右上角主题切换（与 .back-link 镜像）
- *  - 三态：浅色 / 深色 / 跟随系统（Mantine 的 auto 等价于 system）
- *  - 由 :root[data-mantine-color-scheme] 驱动显示哪一个 icon
- *  - 视觉与 home / drive / stats 同款：40px 玻璃圆 + 蓝色 hover
+ * 右上角主题三态切换（light / dark / auto）
  * ============================================================================= */
 .theme-toggle {
   position: fixed;
@@ -334,7 +569,7 @@
   height: 40px;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid rgb(var(--line) / var(--card-border-opacity, 0.4));
+  border: 1px solid rgb(var(--line) / var(--card-border-opacity));
   background: color-mix(in srgb, var(--page-bg) 80%, transparent);
   color: hsl(var(--muted-foreground));
   backdrop-filter: blur(var(--card-blur, 18px));
@@ -351,7 +586,9 @@
   border-color: rgb(var(--line) / 0.7);
 }
 .theme-toggle__icon {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 18px;
   height: 18px;
 }
@@ -360,8 +597,43 @@
   width: 100%;
   height: 100%;
 }
-:root[data-mantine-color-scheme='light'] .theme-toggle__icon--light,
-:root[data-mantine-color-scheme='dark'] .theme-toggle__icon--dark,
-:root[data-mantine-color-scheme='auto'] .theme-toggle__icon--auto {
-  display: block;
+
+/* auto 模式：跟随系统 prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+  :root[data-mantine-color-scheme='auto'] {
+    --background: 232 41% 19%;
+    --foreground: 233 60% 95%;
+    --card: 232 41% 19%;
+    --card-foreground: 233 60% 95%;
+    --popover: 232 41% 19%;
+    --popover-foreground: 233 60% 95%;
+    --primary: 224 100% 80%;
+    --primary-foreground: 232 41% 19%;
+    --secondary: 322 81% 79%;
+    --secondary-foreground: 232 41% 19%;
+    --muted: 232 41% 19%;
+    --muted-foreground: 228 30% 73%;
+    --accent: 250 100% 85%;
+    --accent-foreground: 232 41% 19%;
+    --destructive: 3 80% 83%;
+    --destructive-foreground: 232 41% 19%;
+    --success: 142 55% 55%;
+    --success-foreground: 232 41% 19%;
+    --warning: 38 92% 60%;
+    --warning-foreground: 232 41% 19%;
+    --border: 230 19% 49%;
+    --input: 230 19% 49%;
+    --ring: 224 100% 80%;
+    --page-bg: #1c2145;
+    --shadow-card: 0 14px 32px -24px rgba(3, 6, 24, 0.7);
+    --ink: #e9ebfd;
+    --ink-soft: #a4aad0;
+    --ink-faint: #9aa0c4;
+    --ink-line: #6b7194;
+    --line: 150 160 232;
+    --shadow: 3 6 24;
+    --star: 186 201 255;
+    --orb-opacity: 0.36;
+    --noise-opacity: 0.06;
+  }
 }

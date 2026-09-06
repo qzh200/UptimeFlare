@@ -1,8 +1,7 @@
-import { Alert, List, Text, useMantineTheme } from '@mantine/core'
+import { Alert, List, useMantineTheme } from '@mantine/core'
 import { useMediaQuery } from '@mantine/hooks'
 import { IconAlertTriangle } from '@tabler/icons-react'
 import { MaintenanceConfig, MonitorTarget } from '@/types/config'
-import { pageConfig } from '@/uptime.config'
 import { useTranslation } from 'react-i18next'
 
 /** Map a configured maintenance color to a Mantine color name. */
@@ -11,7 +10,7 @@ function resolveMantineColor(
   upcoming: boolean,
   fallback: string,
 ): string {
-  if (upcoming) return pageConfig.maintenances?.upcomingColor ?? 'gray'
+  if (upcoming) return 'gray'
   return configured || fallback
 }
 
@@ -41,7 +40,7 @@ export default function MaintenanceAlert({
       withCloseButton={false}
       variant="light"
       radius="md"
-      style={{ margin: '16px auto 0 auto', ...style }}
+      style={{ margin: '14px auto 0 auto', ...style }}
     >
       <div
         style={{
@@ -65,12 +64,14 @@ export default function MaintenanceAlert({
         </div>
       </div>
 
-      <Text style={{ paddingTop: '4px', whiteSpace: 'pre-line' }}>{maintenance.body}</Text>
+      <span style={{ paddingTop: '4px', whiteSpace: 'pre-line', display: 'block' }}>
+        {maintenance.body}
+      </span>
       {maintenance.monitors && maintenance.monitors.length > 0 && (
         <>
-          <Text mt="xs" fw={600}>
+          <span style={{ marginTop: 8, fontWeight: 600, display: 'block' }}>
             {t('Affected components')}
-          </Text>
+          </span>
           <List size="sm" withPadding>
             {maintenance.monitors.map((comp, compIdx) => (
               <List.Item key={compIdx}>{comp?.name ?? t('MONITOR ID NOT FOUND')}</List.Item>
