@@ -85,6 +85,16 @@ const workerConfig: WorkerConfig = {
     statusPageLink: 'https://stats.hoshiumi.xyz/',
     expectedCodes: [200],
     timeout: 10000,
+  },
+  {
+    id: 'ip',
+    name: 'IP',
+    method: 'GET',
+    target: 'https://ip.hoshiumi.xyz/',
+    tooltip: '星海坐标 · IP 查询与网络诊断',
+    statusPageLink: 'https://ip.hoshiumi.xyz/',
+    expectedCodes: [200],
+    timeout: 10000,
   }
 ],
   // [Optional] Notification settings
