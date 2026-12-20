@@ -35,10 +35,11 @@ export default function DetailChart({
 }) {
   const { t } = useTranslation('common')
 
-  // 只显示最近 24h 的数据
-  const now24h = Date.now() - 24 * 60 * 60 * 1000
+  // Worker 只保留最近 12h 的延迟数据，图表窗口同步为 12h
+  const windowMs = 12 * 60 * 60 * 1000
+  const windowStart = Date.now() - windowMs
   const latencyData = state.latency[monitor.id]
-    .filter((point) => point.time * 1000 >= now24h)
+    .filter((point) => point.time * 1000 >= windowStart)
     .map((point) => ({
       x: point.time * 1000,
       y: point.ping,
@@ -104,7 +105,7 @@ export default function DetailChart({
     scales: {
       x: {
         type: 'time' as const,
-        min: now24h,
+        min: windowStart,
         max: Date.now(),
         time: {
           unit: 'hour' as const,
@@ -119,7 +120,7 @@ export default function DetailChart({
           autoSkip: true,
           maxTicksLimit: 12,
           callback: function (this: any, value: string | number) {
-            // 强制 24h 制（HH:mm）
+            // 强制 24 小时制（HH:mm）
             const d = new Date(value as number)
             const hh = String(d.getHours()).padStart(2, '0')
             const mm = String(d.getMinutes()).padStart(2, '0')
