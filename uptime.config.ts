@@ -27,16 +27,6 @@ const workerConfig: WorkerConfig = {
     timeout: 10000,
   },
   {
-    id: 'sink',
-    name: 'Sink',
-    method: 'GET',
-    target: 'https://sink.hoshiumi.xyz/',
-    tooltip: '短链接服务',
-    statusPageLink: 'https://sink.hoshiumi.xyz/',
-    expectedCodes: [200],
-    timeout: 10000,
-  },
-  {
     id: 'comment',
     name: 'Comment',
     method: 'GET',
@@ -86,16 +76,6 @@ const workerConfig: WorkerConfig = {
     expectedCodes: [200],
     timeout: 10000,
   },
-  {
-    id: 'ip',
-    name: 'IP',
-    method: 'GET',
-    target: 'https://ip.hoshiumi.xyz/',
-    tooltip: '星海坐标 · IP 查询与网络诊断',
-    statusPageLink: 'https://ip.hoshiumi.xyz/',
-    expectedCodes: [200],
-    timeout: 10000,
-  }
 ],
   // [Optional] Notification settings
   notification: {

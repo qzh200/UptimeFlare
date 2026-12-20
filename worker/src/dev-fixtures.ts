@@ -38,7 +38,7 @@ const dayAgo = now - 86400 * 30
 
 const mock: MonitorStateCompacted = {
   lastUpdate: now,
-  overallUp: 4,
+  overallUp: 3,
   overallDown: 0,
   incident: {
     blog: {
@@ -49,11 +49,6 @@ const mock: MonitorStateCompacted = {
         ['Scheduled maintenance window'],
         ['Edge cache invalidation'],
       ],
-    },
-    sink: {
-      start: [[dayAgo]],
-      end: [null],
-      error: [['Connection refused (HTTP 502)']],
     },
     comment: {
       start: [[dayAgo]],
@@ -68,7 +63,6 @@ const mock: MonitorStateCompacted = {
   },
   latency: {
     blog: makeLatencyHex(),
-    sink: makeLatencyHex(),
     comment: makeLatencyHex(),
     r2: makeLatencyHex(),
   },

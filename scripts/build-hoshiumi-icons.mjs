@@ -1,5 +1,5 @@
 // Temporary icon build script — regenerates Hoshiumi star logo PNG/ICO
-// into Sink/public and UptimeFlare/public from a shared SVG source.
+// into UptimeFlare/public from a shared SVG source.
 // Run with: node UptimeFlare/scripts/build-hoshiumi-icons.mjs
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -82,19 +82,8 @@ async function main() {
     { size: 32, data: sizes['32'] },
   ])
 
-  // 写到 Sink/public 和 UptimeFlare/public
+  // 写到 UptimeFlare/public
   const targets = [
-    {
-      base: resolve(ROOT, 'Sink/public'),
-      files: {
-        'favicon.ico': ico,
-        'favicon.svg': Buffer.from(SVG, 'utf-8'),
-        'icon.png': sizes['32'],
-        'icon-192.png': sizes['192'],
-        'apple-touch-icon.png': sizes['180'],
-        'sink.png': sizes['32'],
-      },
-    },
     {
       base: resolve(ROOT, 'UptimeFlare/public'),
       files: {
